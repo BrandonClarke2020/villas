@@ -1,0 +1,40 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #fff8ed;
+}
+
+footer {
+  display: flex;
+  color: white;
+  background-color: black;
+  padding: 0.5rem 0.25rem;
+}
+
+footer p {
+  padding: 0 0.5rem;
+}
+
+footer :last-child {
+  background-color: #333;
+  margin-left: auto;
+  border-radius: 5rem;
+  padding: 0.2rem 0.75rem;
+  transition: 0.5s;
+
+  & a {
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    text-decoration: none;
+    font-style: italic;
+    font-weight: bolder;
+    background-color: inherit;
+  }
+
+  &:hover {
+    background-color: rgb(92, 30, 128);
+  }
+}
