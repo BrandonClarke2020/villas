@@ -5,7 +5,8 @@
 * {
   margin: 0;
   padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    Georgia, Gelasio, "DejaVu Serif", "Times New Roman", Times, serif;
   scroll-behavior: smooth;
 }
 body {
@@ -41,6 +42,8 @@ header nav ul {
 }
 
 nav ul li a {
+  font-family: Arial, Helvetica, sans-serif;
+
   color: black;
   text-decoration: none;
   padding: 0 1rem;
@@ -55,8 +58,8 @@ nav ul li a {
 /*              Start of Main (Home)                                            */
 /* //////////////////////////////////////////////////////////////////////////// */
 
-main section {
-  height: 100vh;
+main > section {
+  min-height: 100dvh;
 }
 
 #home {
@@ -101,10 +104,10 @@ main section {
   }
 
   .tagline::after {
-    transform: translateX(-110%) translateY(-500%);
+    transform: translateX(-110%) translateY(-1000%);
   }
   .tagline::before {
-    transform: translateX(110%) translateY(500%);
+    transform: translateX(110%) translateY(1000%);
   }
 
   & h1 {
@@ -138,8 +141,39 @@ button.booking {
   }
 }
 
+/* //////////////////////////////////////////////////////////////////////////// */
+/*              Start of About                                                  */
+/* //////////////////////////////////////////////////////////////////////////// */
+
 #about {
+  padding: 0 5rem;
+  display: grid;
   background: linear-gradient(to bottom, purple, rgb(60, 0, 60));
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+#about p {
+  color: var(--main-color);
+  margin-top: 5rem;
+  text-align: center;
+  font-weight: 500;
+  font-size: 2.5rem;
+}
+
+#about p.desc {
+  margin: 0 3rem;
+  display: block;
+  font-size: 1.5rem;
+  align-self: center;
+}
+
+#about section {
+  display: flex;
+  justify-content: space-around;
+}
+
+#about img {
+  height: 10.5rem;
 }
 
 /* //////////////////////////////////////////////////////////////////////////// */
