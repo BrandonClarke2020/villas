@@ -7,6 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   allSections.forEach(section => {
     section.style.height = `${initialHeight}px`;
-    console.log(initialHeight);
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const articleImages = document.querySelectorAll("article img");
+  articleImages.forEach((image, index) => {
+    console.log(index);
+    image.style.setProperty("--rotate", `${1 + 5 * index}deg`);
+  });
+
+  articleImages.forEach(image => {
+    image.addEventListener("mouseenter", e => {
+      if (image.classList.contains("top")) {
+      }
+    });
   });
 });
