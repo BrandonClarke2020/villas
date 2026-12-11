@@ -95,7 +95,7 @@ nav ul li a {
 }
 
 .opened {
-  transform: translateX(0%) !important;
+  transform: translateX(0%) !important; /* Just to make use of !important */
 }
 
 /* //////////////////////////////////////////////////////////////////////////// */
@@ -413,12 +413,54 @@ figure p {
   color: var(--main-color);
   font-weight: 100;
   font-size: 3rem;
-  margin: 0 20%;
-  padding-top: 3rem;
+  margin: 0 35%;
+  padding-top: 10rem;
 }
 
-.testimonials-grid {
-  display: grid;
+#testimonials {
+  color: var(--main-color);
+  padding: 0 2rem;
+}
+
+#testimonials div {
+  margin-top: 10rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+.quote {
+  flex-basis: 1;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.quote blockquote {
+  position: relative;
+  text-align: left;
+  padding: 2rem;
+  font-weight: 100;
+}
+
+.quote blockquote::before {
+  display: block;
+  position: relative;
+  top: -50%;
+  content: "";
+  width: 50%;
+  height: 1px;
+  background-color: var(--main-color);
+}
+
+.quote p {
+  flex-basis: 1;
+  text-align: left;
+  padding: 4rem;
+  font-family: "Brush Script MT", cursive;
+  font-weight: 100;
+  font-size: 3rem;
 }
 
 /* //////////////////////////////////////////////////////////////////////////// */
