@@ -20,7 +20,7 @@ body {
 header {
   position: sticky;
   top: 0;
-  z-index: 999;
+  z-index: 30;
   font-weight: bolder;
   padding: 0.75rem;
   background-color: inherit;
@@ -33,6 +33,10 @@ header {
     height: 1.5rem;
     border-radius: 100%;
   }
+}
+
+header button {
+  display: none;
 }
 
 header nav ul {
@@ -55,12 +59,51 @@ nav ul li a {
   }
 }
 
+#modal {
+  position: fixed;
+  height: 100dvh;
+  width: 100dvw;
+  background-color: #00000088;
+  z-index: 99;
+  top: 0;
+}
+
+#modal-menu {
+  position: fixed;
+  transform: translateX(100%);
+  z-index: 999;
+  right: 0;
+  background-color: var(--main-color);
+  text-decoration: none;
+  list-style: none;
+  height: 100dvh;
+  min-width: 70dvw;
+  line-height: 2;
+  padding: 2rem;
+  transition: 0.4s transform;
+
+  & a {
+    text-decoration: none;
+    color: #304254;
+    font-size: 1.5rem;
+    font-weight: bolder;
+  }
+}
+
+.closed {
+  display: none;
+}
+
+.opened {
+  transform: translateX(0%) !important;
+}
+
 /* //////////////////////////////////////////////////////////////////////////// */
 /*              Start of Main (Home)                                            */
 /* //////////////////////////////////////////////////////////////////////////// */
 
 main > section {
-  min-height: 100dvh;
+  min-height: 100.5dvh;
 }
 
 #home {
@@ -178,7 +221,7 @@ button.booking {
 }
 
 #about p.desc {
-  margin: 0 3rem;
+  margin: 0 10%;
   display: block;
   font-size: 1.5rem;
   align-self: center;
@@ -198,6 +241,7 @@ button.booking {
 /* //////////////////////////////////////////////////////////////////////////// */
 
 #villas {
+  /* box-sizing: border-box; */
   padding-top: 2.5rem;
 }
 
@@ -229,7 +273,9 @@ article #caption {
   grid-column: 1 / 4;
   text-align: center;
   color: var(--main-color);
-  padding: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+
   background-color: #b093a8;
 
   & p {
@@ -324,6 +370,7 @@ article img {
   font-family: Gelasio, "DejaVu Serif", "Times New Roman", Times, serif;
   font-weight: 500;
   margin-bottom: 2rem;
+  padding-top: 1rem;
 }
 
 #offers section {
@@ -338,6 +385,8 @@ section figure {
 }
 
 figure h2 {
+  font: bold;
+  font-size: 1.75rem;
   margin: 1.5rem 0;
 }
 
@@ -347,7 +396,29 @@ figure p {
 }
 
 #offers img {
-  height: 20rem;
+  height: clamp(15dvw, 15rem, 20rem);
+}
+
+/* //////////////////////////////////////////////////////////////////////////// */
+/*              Start of Testimonials                                           */
+/* //////////////////////////////////////////////////////////////////////////// */
+
+#testimonials {
+  background-color: #642b62;
+}
+
+#testimonials h1 {
+  display: block;
+  text-align: center;
+  color: var(--main-color);
+  font-weight: 100;
+  font-size: 3rem;
+  margin: 0 20%;
+  padding-top: 3rem;
+}
+
+.testimonials-grid {
+  display: grid;
 }
 
 /* //////////////////////////////////////////////////////////////////////////// */
@@ -385,5 +456,53 @@ footer :last-child {
 
   &:hover {
     background-color: rgb(92, 30, 128);
+  }
+}
+
+/* //////////////////////////////////////////////////////////////////////////// */
+/*              Responsive                                                      */
+/* //////////////////////////////////////////////////////////////////////////// */
+
+@media (max-width: 1100px) {
+  #about section {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 800px) {
+  header nav ul {
+    display: none;
+  }
+  nav button {
+    margin-left: auto;
+    display: block;
+  }
+  main > section {
+    min-height: max-content;
+    height: auto;
+  }
+
+  #home {
+    overflow-x: hidden;
+  }
+
+  #about {
+    padding: 2rem 1.25rem 3rem;
+    grid-template-rows: auto;
+    gap: 5.5rem;
+  }
+  #about img {
+    margin: 1rem 0;
+  }
+
+  #offers section {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  footer {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+    font-size: 0.85rem;
   }
 }

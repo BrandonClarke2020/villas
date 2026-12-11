@@ -1,13 +1,25 @@
 // Locks in a the height for each section
 document.addEventListener("DOMContentLoaded", () => {
-  lockMinHeight();
   addImageRotationAndLayers();
   handleSlides();
   handleCaptions();
   document
     .querySelector(".image-wrapper")
     .addEventListener("topchange", e => handleCaptions());
+
+  document.querySelector("#hamburger").addEventListener("click", () => {
+    document.getElementById("modal").classList.toggle("closed");
+    document.getElementById("modal-menu").classList.toggle("opened");
+  });
+
+  document.querySelector("#modal").addEventListener("click", closeModal);
+  document.querySelector("#modal-menu").addEventListener("click", closeModal);
 });
+
+function closeModal(e) {
+  document.querySelector("#modal").classList.toggle("closed");
+  document.querySelector("#modal-menu").classList.toggle("opened");
+}
 
 function addImageRotationAndLayers() {
   const articleImages = document.querySelectorAll("article img");
@@ -17,20 +29,6 @@ function addImageRotationAndLayers() {
       `${(20 / articleImages.length) * index}deg`,
     );
     image.style.setProperty("--layer", Math.abs(articleImages.length - index));
-  });
-}
-
-function lockMinHeight() {
-  // If the user refreshes with the browser not fully expanded or dev tools open
-  // it will not function as intended, however, it will not negatively impact
-  // the experience.
-  const homeSection = document.querySelector("#home");
-  const initialHeight = homeSection.clientHeight;
-
-  let allSections = document.querySelectorAll("main > section");
-
-  allSections.forEach(section => {
-    section.style.height = `${initialHeight}px`;
   });
 }
 
@@ -123,7 +121,7 @@ function handleCaptions() {
   );
   const captionWrapper = document.getElementById("caption");
   captionWrapper.children[0].innerHTML = villaObject.name;
-  captionWrapper.children[1].innerHTML = `Starts at $${villaObject.price}/night`;
+  captionWrapper.children[1].innerHTML = `Starts at ${villaObject.price}/night`;
   captionWrapper.children[2].innerHTML = `Max $${villaObject.guests} Guests`;
   captionWrapper.children[3].innerHTML = `${villaObject.beds}`;
 
