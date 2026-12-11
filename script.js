@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   addImageRotationAndLayers();
   handleSlides();
   handleCaptions();
+  loopVideo();
   document
     .querySelector(".image-wrapper")
     .addEventListener("topchange", e => handleCaptions());
@@ -15,6 +16,16 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("#modal").addEventListener("click", closeModal);
   document.querySelector("#modal-menu").addEventListener("click", closeModal);
 });
+
+function loopVideo() {
+  const video = document.getElementById("contact-video");
+
+  const checkCurrentTime = () => {
+    if (video.currentTime >= 11) video.currentTime = 0;
+    video.requestVideoFrameCallback(checkCurrentTime);
+  };
+  video.requestVideoFrameCallback(checkCurrentTime);
+}
 
 function closeModal(e) {
   document.querySelector("#modal").classList.toggle("closed");
@@ -119,6 +130,7 @@ function handleCaptions() {
   const villaObject = villas.find(
     villaObject => villaObject.name === `${currentVilla.alt}`,
   );
+
   const captionWrapper = document.getElementById("caption");
   captionWrapper.children[0].innerHTML = villaObject.name;
   captionWrapper.children[1].innerHTML = `Starts at ${villaObject.price}/night`;
