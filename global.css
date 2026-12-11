@@ -198,7 +198,7 @@ button.booking {
 /* //////////////////////////////////////////////////////////////////////////// */
 
 #villas {
-  padding: 2.5rem;
+  padding-top: 2.5rem;
 }
 
 #villas h1 {
@@ -228,7 +228,9 @@ article #caption {
   font-size: 2rem;
   grid-column: 1 / 4;
   text-align: center;
-  color: #642b62;
+  color: var(--main-color);
+  padding: 1rem;
+  background-color: #b093a8;
 
   & p {
     font-size: 1.2rem;
@@ -304,6 +306,48 @@ article img {
     transform: rotateZ(var(--rotate, 0deg));
     z-index: 0;
   }
+}
+
+/* //////////////////////////////////////////////////////////////////////////// */
+/*              Start of Offers                                                 */
+/* //////////////////////////////////////////////////////////////////////////// */
+
+#offers {
+  box-sizing: border-box;
+  padding: 2rem;
+  color: #642b62;
+}
+
+#offers h1 {
+  font-size: 4rem;
+  text-align: center;
+  font-family: Gelasio, "DejaVu Serif", "Times New Roman", Times, serif;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+#offers section {
+  display: flex;
+  justify-content: space-around;
+}
+
+section figure {
+  margin: 1rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+figure h2 {
+  margin: 1.5rem 0;
+}
+
+figure p {
+  font-size: 1.2rem;
+  padding: 0 3rem;
+}
+
+#offers img {
+  height: 20rem;
 }
 
 /* //////////////////////////////////////////////////////////////////////////// */
